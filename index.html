@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian AI | Safe prescription Guardian</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo-area">
+                <img src="assets/logo2.jpeg" alt="Logo" class="logo">
+                <div class="brand-container">
+                    <span class="brand-name">Guardian<span>AI</span></span>
+                    <p class="tagline">Scan. Analyze. Stay Protected.</p>
+                </div>
+            </div>
+            <div class="user-profile">Dhanya M.P</div>
+        </nav>
+
+        <div class="sub-navbar">
+            <div class="sub-nav-links">
+                <a href="#" class="nav-link active" onclick="showSection('scan')">Safety Scan</a>
+                <a href="#" class="nav-link" onclick="showSection('checker')">Interaction Checker</a>
+                <a href="#" class="nav-link" onclick="showSection('cabinet')">My Med-Cabinet</a>
+                <a href="#" class="nav-link" onclick="showSection('emergency')">Emergency Guide</a>
+                <a href="#" class="nav-link" onclick="showSection('report')">Doctor Report</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="main-content" id="main-content-area">
+            
+            <div id="scan-view" class="content-view">
+                <div class="card upload-card">
+                    <div class="hero-header">
+                        <h2>Analyze New Prescription</h2>
+                    </div>
+                    <p class="sub-text">Use the live scanner or upload an image to check for safety interactions.</p>
+                    
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="scan-line" id="scannerLine" style="display:none;"></div>
+                        
+                        <video id="videoFeed" autoplay playsinline style="display:none; width:100%; max-height:300px; border-radius: 12px; object-fit: cover; margin-bottom: 15px; border: 2px solid var(--accent-green);"></video>
+                        
+                        <div id="drop-zone-content">
+                            <p>Drag & Drop Prescription Image</p>
+                            <input type="file" id="fileInput" name="prescription" accept="image/*" style="display:none;">
+                            <div class="button-group" style="display: flex; justify-content: center; gap: 10px; margin-top: 15px;">
+                                <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                                <button class="btn-secondary" id="startCameraBtn">📸 Open Scanner</button>
+                            </div>
+                        </div>
+                        <canvas id="captureCanvas" style="display:none;"></canvas>
+                    </div>
+
+                    <div class="manual-entry">
+                        <input type="text" id="manualDrug" placeholder="Or type drug names (e.g. Aspirin, Paracetamol)">
+                        <button type="button" class="btn-primary" id="analyzeBtn">Analyze Safety</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checker-view" class="content-view" style="display: none;">
+                <div class="card">
+                    <h2>Manual Interaction Checker</h2>
+                    <p class="sub-text">Quickly compare two medications for known contraindications.</p>
+                    <div class="manual-entry" style="flex-direction: column; gap: 15px; align-items: stretch;">
+                        <input type="text" id="manualDrug1" placeholder="First Medication (e.g. Aspirin)">
+                        <input type="text" id="manualDrug2" placeholder="Second Medication (e.g. Metformin)">
+                        <button class="btn-primary" style="align-self: flex-start;">Check Compatibility</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emergency-view" class="content-view" style="display: none;">
+                <div class="card">
+                    <h2 style="color: var(--danger);">Emergency Protocol</h2>
+                    <p>In case of severe drug interactions, follow these steps immediately:</p>
+                    <ul class="emergency-steps">
+                        <li><strong>1. Identification:</strong> Identify the drugs taken in the last 4 hours.</li>
+                        <li><strong>2. Professional Help:</strong> Contact the nearest poison control or emergency room.</li>
+                        <li><strong>3. Share Data:</strong> Use the "Doctor Report" feature to share your med history with paramedics.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="report-view" class="content-view" style="display: none;">
+                <div class="card">
+                    <h2>Empower Your Doctor</h2>
+                    <p>Generate a professional summary of AI-detected risks to share with your physician.</p>
+                    <div class="report-box">
+                        <p><em>AI Summary: Cross-referencing active medications with the latest safety scan results...</em></p>
+                    </div>
+                    <button class="btn-primary">Generate Clinical PDF</button>
+                </div>
+            </div>
+
+            <div class="card cabinet-card" id="cabinet-view">
+                <h3>Active Medication Cabinet</h3>
+                <table id="medTable">
+                    <thead>
+                        <tr>
+                            <th>Drug Name</th>
+                            <th>Dosage</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Metformin</td><td>500mg</td><td class="status-safe">Active</td><td style="cursor:pointer">🗑️</td></tr>
+                        <tr><td>Amlodipine</td><td>5mg</td><td class="status-safe">Active</td><td style="cursor:pointer">🗑️</td></tr>
+                        <tr><td>Vitamin D3</td><td>2000 IU</td><td class="status-safe">Active</td><td style="cursor:pointer">🗑️</td></tr>
+                        <tr><td>Cetirizine</td><td>10mg</td><td class="status-safe">As Needed</td><td style="cursor:pointer">🗑️</td></tr>
+                    </tbody>
+                </table>
+                <p class="update-text" style="font-size: 0.75rem; color: #94a3b8; text-align: right; margin-top: 10px; font-style: italic;">
+                    Last synced with Guardian Cloud: Just now
+                </p>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="card status-card" id="statusCard">
+                <h3>Safety Status</h3>
+                <div class="status-circle gray" id="statusIndicator"></div>
+                <p id="statusText">Awaiting Scan...</p>
+            </div>
+
+            <div class="card tips-card">
+                <h3>Guardian Insights</h3>
+                <ul id="tipsList">
+                    <li>Tip: Taking Metformin with meals reduces stomach discomfort.</li>
+                    <li>Tip: Avoid alcohol while taking Cetirizine.</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
